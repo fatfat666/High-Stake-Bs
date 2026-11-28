@@ -1,0 +1,13 @@
+{
+  "name": "high-stakes-bs",
+  "version": "0.1.0",
+  "description": "High Stakes BS game – MOBA jungle boss implementation",
+  "main": "dist/jungleBoss.js",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc -w"
+  },
+  "devDependencies": {
+    "typescript": "latest"
+  }
+}
