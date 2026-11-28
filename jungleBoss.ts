@@ -1,4 +1,4 @@
-// Jungle area and boss implementation
+
 
 interface Buff {
   name: string;

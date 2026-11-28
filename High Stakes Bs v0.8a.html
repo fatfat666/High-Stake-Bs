@@ -351,43 +351,7 @@
             <div id="arena-container" class="relative w-full aspect-[16/12] min-h-[440px] sm:min-h-[520px] bg-slate-950 border border-slate-800 rounded-xl overflow-hidden shadow-inner">
                 <!-- Jungle Area Trigger -->
                 <button id="btn-enter-jungle" class="mt-2 px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm">Enter Jungle</button>
-                <script type="module">
-                    import { Jungle, JungleBoss, Team, Entity, AttackBuff, Minion } from './jungleBoss.ts';
-
-                    // Simple team setup (replace with actual hero objects)
-                    const team = new Team([
-                        new Entity('Hero1', 2000),
-                        new Entity('Hero2', 1800),
-                        new Entity('Hero3', 1900),
-                        new Entity('Hero4', 2100),
-                    ]);
-
-                    const boss = new JungleBoss();
-                    const jungle = new Jungle(boss);
-
-                    function addBuffToUI(buff, targetName) {
-                        const bar = document.getElementById('active-buffs-bar');
-                        if (!bar) return;
-                        const pill = document.createElement('div');
-                        pill.className = 'px-2 py-1 rounded bg-cyan-500/20 text-cyan-200 text-xs font-mono-tech';
-                        pill.textContent = `${targetName}: ${buff.name} (${buff.duration}s)`;
-                        bar.appendChild(pill);
-                        // Remove after duration
-                        setTimeout(() => pill.remove(), buff.duration * 1000);
-                    }
-
-                    // Extend Entity to hook UI updates when buffs are added
-                    const originalAddBuff = Entity.prototype.addBuff;
-                    Entity.prototype.addBuff = function(buff) {
-                        originalAddBuff.call(this, buff);
-                        addBuffToUI(buff, this.name);
-                    };
-
-                    document.getElementById('btn-enter-jungle').addEventListener('click', () => {
-                        console.log('Entering jungle...');
-                        jungle.enter(team);
-                    });
-                </script>
+                <script type="module" src="./dist/main.js"></script>
 
                 <!-- Jungle Area Trigger -->
                 <button id="btn-enter-jungle" class="mt-2 px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm">Enter Jungle</button>
